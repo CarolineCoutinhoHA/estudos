@@ -30,6 +30,7 @@ import java.math.BigDecimal;
 @Getter // 🔒 Lombok: Apenas getters (setters controlados manualmente)
 @NoArgsConstructor // 🔧 Construtor vazio para JPA
 @AllArgsConstructor // 🔧 Construtor completo para testes
+@Builder // ✨ Builder pattern para atualizações elegantes
 @ToString(onlyExplicitlyIncluded = true) // 📝 ToString apenas campos marcados
 @EqualsAndHashCode(onlyExplicitlyIncluded = true) // ⚖️ Equals apenas campos marcados
 @EntityListeners(AuditingEntityListener.class) // 🔍 Auditoria automática JPA
@@ -107,6 +108,7 @@ public class Produto {
 
     // STATUS LÓGICO
     @Column(name = "disponivel", nullable = false)
+    @Builder.Default
     private boolean disponivel = true; 
 
     // --- AUDITORIA ---

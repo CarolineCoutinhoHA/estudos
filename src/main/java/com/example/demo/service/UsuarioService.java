@@ -22,6 +22,12 @@ public class UsuarioService {
             .orElseThrow(() -> new ResourceNotFoundException("Usuário com ID " + id + " não encontrado."));
     }
 
+    // Buscar por email
+    public Usuario buscarPorEmail(String email) {
+        return usuarioRepository.findByEmail(email)
+            .orElseThrow(() -> new ResourceNotFoundException("Usuário com email " + email + " não encontrado."));
+    }
+
     // Listar todos
     public List<Usuario> listarTodos() {
         return usuarioRepository.findAll();

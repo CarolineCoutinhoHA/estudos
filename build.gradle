@@ -28,17 +28,23 @@ dependencies {
   implementation 'org.springframework.boot:spring-boot-starter-data-jpa'
   implementation 'org.springframework.boot:spring-boot-starter-web'
   implementation 'org.springframework.boot:spring-boot-starter-validation'
+  implementation 'org.springframework.boot:spring-boot-starter-security'
   
   // Swagger/OpenAPI
   implementation 'org.springdoc:springdoc-openapi-starter-webmvc-ui:2.2.0'
   
+  // JWT - Versão compatível
+  implementation 'io.jsonwebtoken:jjwt:0.9.1'
+  
   // MapStruct
   implementation 'org.mapstruct:mapstruct:1.5.5.Final'
-  annotationProcessor 'org.mapstruct:mapstruct-processor:1.5.5.Final'
   
-  // Lombok
+  // Lombok - ORDEM IMPORTA!
   compileOnly 'org.projectlombok:lombok'
   annotationProcessor 'org.projectlombok:lombok'
+  
+  // MapStruct processor DEPOIS do Lombok
+  annotationProcessor 'org.mapstruct:mapstruct-processor:1.5.5.Final'
   
   // H2 Database
   runtimeOnly 'com.h2database:h2'
@@ -46,9 +52,13 @@ dependencies {
   // Development
   developmentOnly 'org.springframework.boot:spring-boot-devtools'
   
-  // Test
+  // Test dependencies
   testImplementation 'org.springframework.boot:spring-boot-starter-test'
   testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
+  
+  // Lombok para testes também
+  testCompileOnly 'org.projectlombok:lombok'
+  testAnnotationProcessor 'org.projectlombok:lombok'
 }
 
 tasks.named('test') {

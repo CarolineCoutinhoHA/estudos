@@ -152,16 +152,20 @@ public class ProdutoService {
         return mapper.toResponseDTO(produtoRepository.save(produto));
     }
     
-    // 2. ATUALIZAR PRODUTO (PUT)
+    // 2. ATUALIZAR PRODUTO (PUT) - COM @BUILDER PATTERN
     @Transactional
     public ProdutoResponseDTO atualizarProduto(Long id, ProdutoRequestDTO dto) {
+        log.debug("🔄 Atualizando produto ID: {}", id);
+        
         Produto produtoExistente = findByIdOrThrow(id);
             
         validarBloqueioDePropriedade(produtoExistente, dto.usuarioId()); 
         validarBloqueioDeLote(produtoExistente, dto); 
         
+        // 🔄 Usando mapper para atualização segura
         mapper.updateEntityFromDto(dto, produtoExistente);
         
+        log.debug("✅ Produto atualizado com mapper");
         return mapper.toResponseDTO(produtoRepository.save(produtoExistente));
     }
     
@@ -245,14 +249,5 @@ public class ProdutoService {
             .filter(produto -> produto.getNome().toLowerCase().contains(nomeBusca)) // 🔍 Contém o texto
             .map(mapper::toResponseDTO) // 🔄 Entity → DTO
             .collect(Collectors.toList()); // 📋 Lista final
-    }
-}meParcial(String nome) {
-        String nomeBusca = nome.toLowerCase(); 
-        
-        return produtoRepository.findAll().stream()
-            .filter(Produto::isDisponivel) 
-            .filter(produto -> produto.getNome().toLowerCase().contains(nomeBusca))
-            .map(mapper::toResponseDTO)
-            .collect(Collectors.toList());
     }
 }

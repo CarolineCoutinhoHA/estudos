@@ -2,6 +2,11 @@ package com.example.demo.model;
 
 import jakarta.persistence.*;
 import lombok.*;
+import org.springframework.data.annotation.CreatedDate;
+import org.springframework.data.annotation.LastModifiedDate;
+import org.springframework.data.jpa.domain.support.AuditingEntityListener;
+
+import java.time.LocalDateTime;
 
 @Entity
 @Table(name = "tb_usuario") // Nome explícito para a tabela
@@ -9,6 +14,8 @@ import lombok.*;
 @Setter // Necessário para Spring Security e hash de senha
 @NoArgsConstructor
 @AllArgsConstructor
+@Builder // ✨ Builder pattern para atualizações elegantes
+@EntityListeners(AuditingEntityListener.class) // 🔧 Habilita auditoria automática
 public class Usuario {
     
     // PK que será usada para associação no Produto
@@ -31,5 +38,14 @@ public class Usuario {
     // Permissão: Usada pelo @PreAuthorize
     @Enumerated(EnumType.STRING)
     @Column(name = "role", nullable = false, length = 20) // Nome e length explícitos
-    private Role role; 
+    private Role role;
+
+    // 📅 AUDITORIA AUTOMÁTICA
+    @CreatedDate
+    @Column(name = "criado_em", nullable = false, updatable = false)
+    private LocalDateTime criadoEm;
+
+    @LastModifiedDate
+    @Column(name = "atualizado_em", nullable = false)
+    private LocalDateTime atualizadoEm; 
 }

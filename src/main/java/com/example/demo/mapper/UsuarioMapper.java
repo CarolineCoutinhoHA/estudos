@@ -22,7 +22,9 @@ public class UsuarioMapper {
             usuario.getId(),
             usuario.getNome(),
             usuario.getEmail(),
-            usuario.getRole()
+            usuario.getRole(),
+            usuario.getCriadoEm(),
+            usuario.getAtualizadoEm()
         );
     }
 
